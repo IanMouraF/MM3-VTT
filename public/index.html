@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nexo • Mesa de M&M 3e</title>
+<meta name="theme-color" content="#151820">
+<link rel="icon" href="./img/nexo.svg"><link rel="stylesheet" href="./main.css"><link rel="stylesheet" href="./sheet.css">
+</head>
+<body>
+<header id="top">
+ <div class="brand"><img src="./img/nexo.svg" alt=""><strong>NEXO</strong><span>M&amp;M 3e</span></div>
+ <button id="scene" class="scene" data-act="scenes">Cenas</button>
+ <div class="space"></div>
+ <span id="live" role="status">Conectando</span>
+ <button class="btn" id="share" data-act="invite"><i data-i="people"></i><span>Convidar</span></button>
+ <button class="sq" aria-label="Opções da mesa" title="Opções da mesa" data-act="options"><i data-i="settings"></i></button>
+ <button class="sq" id="panelBtn" title="Mostrar ou ocultar painel" aria-label="Mostrar ou ocultar painel" data-act="panel"><i data-i="panel"></i></button>
+</header>
+<main>
+ <section id="board" aria-label="Mapa de batalha">
+  <div id="stage">
+   <canvas id="terrain"></canvas><canvas id="overlay"></canvas>
+   <div id="pieces"></div><canvas id="fx"></canvas>
+  </div>
+  <div id="tools" class="surface"></div>
+  <div id="view" class="surface">
+    <button class="sq" data-act="less" aria-label="Diminuir zoom" title="Diminuir zoom"><i data-i="minus"></i></button>
+    <button data-act="fit" title="Enquadrar a cena" id="zoom">100%</button>
+    <button class="sq" data-act="more" aria-label="Aumentar zoom" title="Aumentar zoom"><i data-i="plus"></i></button>
+    <button class="sq" data-act="locate" title="Centralizar no personagem" aria-label="Centralizar no personagem"><i data-i="locate"></i></button>
+  </div>
+  <div id="notice" class="surface" hidden></div>
+  <div id="task" hidden class="surface"></div>
+  <div id="hot" class="surface"></div>
+ </section>
+ <aside id="side">
+  <nav id="tabs"></nav>
+  <section id="sidebody"></section>
+  <section id="record"><div class="linehead"><h3>Registro da mesa</h3><button class="sq" data-act="chat" title="Abrir chat completo" aria-label="Abrir chat completo"><i data-i="expand"></i></button></div>
+   <div id="log" aria-live="polite"></div>
+  </section>
+  <div id="compose">
+   <div id="dice"></div>
+   <form id="send"><input id="message" placeholder="Mensagem ou /r 1d20+4" maxlength="800" aria-label="Mensagem ou comando de dados" autocomplete="off"><button class="sq" aria-label="Enviar" type="submit"><i data-i="send"></i></button></form>
+  </div>
+ </aside>
+</main>
+<div role="status" id="toast" hidden></div>
+<dialog id="dialog"></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>

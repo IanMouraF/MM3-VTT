@@ -1,0 +1,9 @@
+dist/
+data/
+*.log
+*.zip
+node_modules/
+.env*
+.vercel/
+.openai/
+*.sqlite*
